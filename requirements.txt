@@ -5,6 +5,7 @@ Werkzeug>=3.0.0
 
 # MySQL Database Driver (install at least one; mysql-connector-python recommended)
 mysql-connector-python>=9.0.0
+certifi>=2024.2.2
 # PyMySQL>=1.1.0
 
 # OpenAI API (configurable; grounded local fallback runs if API key is omitted)
