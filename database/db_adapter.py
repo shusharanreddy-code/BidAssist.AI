@@ -59,6 +59,8 @@ class DatabaseAdapter:
                 database=self.config.mysql_database,
                 charset="utf8mb4",
                 autocommit=False,
+                ssl_verify_cert=True,
+                ssl_verify_identity=True,
             )
         except ImportError:
             pass
@@ -76,6 +78,7 @@ class DatabaseAdapter:
                 charset="utf8mb4",
                 cursorclass=pymysql.cursors.DictCursor,
                 autocommit=False,
+                ssl={"check_hostname": True},
             )
         except ImportError as exc:
             raise RuntimeError(
