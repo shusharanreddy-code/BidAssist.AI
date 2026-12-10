@@ -1,0 +1,240 @@
+/* BidAssist AI — Professional Blue & White Theme */
+
+:root {
+  --ba-primary: #0d6efd;
+  --ba-primary-dark: #0a4ab8;
+  --ba-navy: #0b2e66;
+  --ba-soft-blue: #eef5ff;
+  --ba-border: #dce6f5;
+  --ba-bg: #f5f8fd;
+}
+
+.bidassist-body {
+  background-color: var(--ba-bg);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.bidassist-topbar {
+  background: linear-gradient(135deg, var(--ba-navy) 0%, var(--ba-primary-dark) 55%, var(--ba-primary) 100%);
+  box-shadow: 0 2px 10px rgba(11, 46, 102, 0.18);
+  z-index: 1030;
+}
+
+.bidassist-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 1.25rem;
+}
+
+.bidassist-top-select {
+  max-width: 220px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.bidassist-sidebar {
+  width: 300px;
+  min-width: 300px;
+  border-color: var(--ba-border) !important;
+  transition: transform 0.25s ease;
+}
+
+.conversation-item {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.35rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.conversation-item:hover {
+  background-color: var(--ba-soft-blue);
+}
+
+.conversation-item.active {
+  background-color: var(--ba-soft-blue);
+  border-color: #9ec5fe;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #198754;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Message Bubbles */
+.chat-row {
+  display: flex;
+  margin-bottom: 1rem;
+  gap: 0.75rem;
+}
+
+.chat-row.user {
+  justify-content: flex-end;
+}
+
+.chat-row.assistant {
+  justify-content: flex-start;
+}
+
+.chat-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+}
+
+.chat-avatar.ai {
+  background: linear-gradient(135deg, var(--ba-navy), var(--ba-primary));
+  color: #ffffff;
+}
+
+.chat-avatar.user {
+  background-color: #dbeafe;
+  color: var(--ba-primary-dark);
+}
+
+.chat-bubble {
+  max-width: min(760px, 84%);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.chat-bubble.user {
+  background: linear-gradient(135deg, var(--ba-primary), var(--ba-primary-dark));
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 3px 10px rgba(13, 110, 253, 0.2);
+}
+
+.chat-bubble.assistant {
+  background-color: #ffffff;
+  color: #1e293b;
+  border: 1px solid var(--ba-border);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.compliance-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ba-primary-dark);
+  margin-top: 0.65rem;
+  margin-bottom: 0.2rem;
+}
+
+.compliance-section-title:first-child {
+  margin-top: 0;
+}
+
+.compliance-section-body {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  background-color: var(--ba-soft-blue);
+  color: var(--ba-navy);
+  border: 1px solid #bfd7ff;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+}
+
+.suggestions-strip {
+  scrollbar-width: thin;
+}
+
+.suggestion-pill {
+  white-space: nowrap;
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+.bidassist-textarea {
+  resize: none;
+  max-height: 130px;
+  border-color: var(--ba-border);
+}
+
+.bidassist-textarea:focus {
+  border-color: var(--ba-primary);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Typing dots animation */
+.typing-dots span {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 1px;
+  background-color: var(--ba-primary);
+  border-radius: 50%;
+  animation: baBounce 1.2s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes baBounce {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Mobile Responsive Drawer */
+@media (max-width: 991.98px) {
+  .bidassist-sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    transform: translateX(-100%);
+    box-shadow: 4px 0 20px rgba(11, 46, 102, 0.18);
+  }
+
+  .bidassist-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .bidassist-sidebar-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    z-index: 1035;
+  }
+
+  .chat-bubble {
+    max-width: 92%;
+  }
+}
