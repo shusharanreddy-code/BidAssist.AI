@@ -1,0 +1,24 @@
+# Core Web & Config
+Flask>=3.0.0
+python-dotenv>=1.0.0
+Werkzeug>=3.0.0
+
+# MySQL Database Driver (install at least one; mysql-connector-python recommended)
+mysql-connector-python>=9.0.0
+# PyMySQL>=1.1.0
+
+# OpenAI API (configurable; grounded local fallback runs if API key is omitted)
+openai>=1.50.0
+
+# Document Extraction (PDF, Word DOCX, OCR)
+PyMuPDF>=1.24.0
+PyPDF2>=3.0.1
+python-docx>=1.1.2
+Pillow>=10.0.0
+pytesseract>=0.3.13
+
+# Optional Vector Database (BidAssist AI also persists vectors in MySQL document_embeddings)
+# chromadb>=0.5.0
+
+# Testing
+pytest>=8.0.0
