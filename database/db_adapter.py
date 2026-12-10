@@ -11,6 +11,8 @@ from __future__ import annotations
 import os
 import re
 import sqlite3
+
+import certifi
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -59,6 +61,7 @@ class DatabaseAdapter:
                 database=self.config.mysql_database,
                 charset="utf8mb4",
                 autocommit=False,
+                ssl_ca=certifi.where(),
                 ssl_verify_cert=True,
                 ssl_verify_identity=True,
             )
@@ -78,7 +81,9 @@ class DatabaseAdapter:
                 charset="utf8mb4",
                 cursorclass=pymysql.cursors.DictCursor,
                 autocommit=False,
-                ssl={"check_hostname": True},
+                ssl_ca=certifi.where(),
+                ssl_verify_cert=True,
+                ssl_verify_identity=True,
             )
         except ImportError as exc:
             raise RuntimeError(
