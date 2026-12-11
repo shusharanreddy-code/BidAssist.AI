@@ -524,10 +524,37 @@ class ChatbotService:
         prior_messages: List[Dict[str, Any]],
     ) -> Tuple[str, str, List[RetrievedChunk]]:
         """Generate grounded AI response via OpenAI (if configured) or deterministic extractive synthesizer."""
-        has_db = self._has_db_evidence_for_intent(intent, question, snapshot)
-        if not chunks and not has_db:
-            msg = NOT_FOUND_MESSAGE if language == "en" else f"{NOT_FOUND_KANNADA}\n\n({NOT_FOUND_MESSAGE})"
-            return msg, "Not Found", []
+        
+has_db = self._has_db_evidence_for_intent(intent, question, snapshot)
+
+if not chunks and not has_db:
+    # No tender evidence: try OpenAI for general questions.
+    general_answer = self._call_openai_general(
+        question=question,
+        language=language,
+        prior_messages=prior_messages,
+    )
+
+    if general_answer:
+        not_found = (
+            NOT_FOUND_MESSAGE
+            if language == "en"
+            else NOT_FOUND_KANNADA
+        )
+
+        if general_answer.strip() not in {
+            NOT_FOUND_MESSAGE,
+            NOT_FOUND_KANNADA,
+        }:
+            return general_answer, "General Information", []
+
+    msg = (
+        NOT_FOUND_MESSAGE
+        if language == "en"
+        else f"{NOT_FOUND_KANNADA}\n\n({NOT_FOUND_MESSAGE})"
+    )
+    return msg, "Not Found", []
+
 
         status_label = self._infer_compliance_status(intent, question, snapshot, chunks)
 
