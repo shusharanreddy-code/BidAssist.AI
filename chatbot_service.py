@@ -582,6 +582,96 @@ if not chunks and not has_db:
         )
         return synthesized, status_label, chunks
 
+    def _call_openai_general(
+        self,
+        question: str,
+        language: str,
+        prior_messages: List[Dict[str, Any]],
+    ) -> Optional[str]:
+        """Answer general questions when no tender-specific evidence is available."""
+
+        if not self.config.openai_api_key:
+            return None
+
+        try:
+            from openai import OpenAI
+
+            kwargs: Dict[str, Any] = {
+                "api_key": self.config.openai_api_key
+            }
+
+            if self.config.openai_base_url:
+                kwargs["base_url"] = self.config.openai_base_url
+
+            client = OpenAI(**kwargs)
+
+            if language == "kn":
+                language_instruction = (
+                    "Respond in clear Kannada (ಕನ್ನಡ). "
+                    "Keep important technical terms bilingual."
+                )
+            else:
+                language_instruction = (
+                    "Respond in clear, professional English."
+                )
+
+            system_prompt = (
+                "You are BidAssist AI, a helpful general-purpose assistant "
+                "specialized in tender and bid assistance.\n\n"
+
+                "RULES:\n"
+                "1. Answer general knowledge, technical, educational, "
+                "and conversational questions helpfully.\n"
+                "2. You may explain general tender terminology such as "
+                "EMD, GST, turnover, eligibility, and bid security.\n"
+                "3. Never invent information about a user's specific "
+                "tender, uploaded documents, bidder profile, deadlines, "
+                "EMD amounts, legal clauses, or compliance status.\n"
+                "4. If the user asks for specific tender information "
+                "that is not available, reply with this exact message:\n"
+                f"{NOT_FOUND_MESSAGE if language == 'en' else NOT_FOUND_KANNADA}\n"
+                "5. Clearly distinguish general explanations from "
+                "verified tender requirements.\n"
+                "6. For legal questions, provide general information "
+                "and recommend qualified legal review.\n"
+                f"7. {language_instruction}"
+            )
+
+            messages: List[Dict[str, str]] = [
+                {"role": "system", "content": system_prompt}
+            ]
+
+            for turn in prior_messages[-4:]:
+                role = turn.get("role")
+                if role in {"user", "assistant"}:
+                    messages.append({
+                        "role": role,
+                        "content": str(turn.get("content", ""))[:1200],
+                    })
+
+            messages.append({
+                "role": "user",
+                "content": question,
+            })
+
+            completion = client.chat.completions.create(
+                model=self.config.openai_chat_model,
+                messages=messages,
+                temperature=self.config.llm_temperature,
+                max_tokens=self.config.llm_max_tokens,
+            )
+
+            answer = (
+                completion.choices[0].message.content or ""
+            ).strip()
+
+            return answer or None
+
+        except Exception as exc:
+            print(f"OpenAI general fallback error: {exc}")
+            return None
+
+
     def _infer_compliance_status(
         self,
         intent: str,
